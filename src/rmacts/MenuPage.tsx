@@ -4,9 +4,10 @@ import { Button } from "@/components/ui/button";
 import logo from "./assets/rmacts-logo.png.asset.json";
 import operations from "./assets/operations-room.jpg.asset.json";
 
-type MenuDestination = "about" | "gallery" | "history" | "contact" | "login";
+type MenuDestination = "about" | "gallery" | "history" | "contact" | "course-materials" | "login";
 const links: { label: string; destination: MenuDestination }[] = [
   { label: "About", destination: "about" },
+  { label: "Course Materials", destination: "course-materials" },
   { label: "Gallery", destination: "gallery" },
   { label: "History", destination: "history" },
   { label: "Contact Us", destination: "contact" },
