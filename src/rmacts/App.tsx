@@ -40,6 +40,7 @@ function SchoolApp({ onIdentity, onReady }: { onIdentity: (id: string | null) =>
   const [user, setUser] = useState<AppUser | null>(null);
   const [role, setRole] = useState("student");
   const [view, setView] = useState<View>("menu");
+  const [dashboardStartTab, setDashboardStartTab] = useState<"overview" | "library">("overview");
   const [booting, setBooting] = useState(true);
 
   async function enter(u: { id: string; email?: string | null }) {
@@ -126,6 +127,7 @@ function SchoolApp({ onIdentity, onReady }: { onIdentity: (id: string | null) =>
     await supabase.auth.signOut();
     setUser(null);
     onIdentity(null);
+    setDashboardStartTab("overview");
     setView("login");
     setMessage("");
     setMode("login");
@@ -150,7 +152,7 @@ function SchoolApp({ onIdentity, onReady }: { onIdentity: (id: string | null) =>
   }
 
   if (user && view === "dashboard") {
-    return <Dashboard user={user} role={role} onLogout={handleLogout} />;
+    return <Dashboard user={user} role={role} initialTab={dashboardStartTab} onLogout={handleLogout} />;
   }
 
   const header = (
@@ -162,7 +164,16 @@ function SchoolApp({ onIdentity, onReady }: { onIdentity: (id: string | null) =>
   );
 
   if (view === "menu") {
-    return <MenuPage onNavigate={destination => { setView(destination); setMessage(""); }} />;
+    return <MenuPage onNavigate={destination => {
+      setMessage("");
+      if (destination === "course-materials") {
+        setDashboardStartTab("library");
+        setView("login");
+        return;
+      }
+      if (destination === "login") setDashboardStartTab("overview");
+      setView(destination);
+    }} />;
   }
 
   if (view === "about" || view === "gallery" || view === "history" || view === "contact") {

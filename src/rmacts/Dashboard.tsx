@@ -37,8 +37,8 @@ export function MaterialCard({ item }: { item: Material }) {
   );
 }
 
-export default function Dashboard({ user, role, onLogout }: { user: AppUser; role: string; onLogout: () => void }) {
-  const [tab, setTab] = useState<Tab>("overview");
+export default function Dashboard({ user, role, onLogout, initialTab = "overview" }: { user: AppUser; role: string; onLogout: () => void; initialTab?: "overview" | "library" }) {
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [materials, setMaterials] = useState<Material[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

@@ -46,7 +46,7 @@ export default function Adjutant({ signedIn }: { signedIn: boolean }) {
           .slice(-60).map(m => ({ role: m.role === "assistant" ? "assistant" as const : "user" as const,
             content: m.parts.map(p => p.type === "text" ? p.text : "").join("") })),
       }, signal: controller.signal });
-      if (!response.ok || !response.body) throw new Error("Adjutant is unavailable. Please try again when ready.");
+      if (!response.ok || !response.body) throw new Error("Ask Adjutant is unavailable. Please try again when ready.");
       const reader = response.body.getReader();
       controller.signal.addEventListener("abort", () => { void reader.cancel(); }, { once: true });
       const decoder = new TextDecoder();
@@ -74,7 +74,7 @@ export default function Adjutant({ signedIn }: { signedIn: boolean }) {
       if (!done && !controller.signal.aborted) throw new Error("The answer was interrupted. Please try again when ready.");
     } catch (failure) {
       if (!controller.signal.aborted) {
-        setError(failure instanceof Error ? failure.message : "Adjutant is unavailable. Please try again when ready.");
+        setError(failure instanceof Error ? failure.message : "Ask Adjutant is unavailable. Please try again when ready.");
         setDraft(question);
       }
     } finally {
@@ -95,24 +95,24 @@ export default function Adjutant({ signedIn }: { signedIn: boolean }) {
 
   return (
     <div className="adjutant-shell">
-      {!open && <Button className="adjutant-launch" onClick={() => setOpen(true)} aria-label="Open Adjutant">
-        <img src={robot.url} alt="" /><span>Adjutant</span><MessageCircle size={18} />
+      {!open && <Button className="adjutant-launch" onClick={() => setOpen(true)} aria-label="Open Ask Adjutant">
+        <img src={robot.url} alt="" /><span>Ask Adjutant</span><MessageCircle size={18} />
       </Button>}
-      {open && <section className="adjutant-window" role="dialog" aria-label="Adjutant assistant" onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
+      {open && <section className="adjutant-window" role="dialog" aria-label="Ask Adjutant assistant" onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
         <header className="adjutant-header">
-          <img src={robot.url} alt="Adjutant robot" />
-          <div><h2>Adjutant</h2><span>RMACTS Learning Hub</span></div>
+          <img src={robot.url} alt="Ask Adjutant robot" />
+          <div><h2>Ask Adjutant</h2><span>RMACTS Learning Hub</span></div>
           <Button size="icon" variant="ghost" title="New chat" aria-label="New chat" onClick={reset}><RotateCcw size={18} /></Button>
-          <Button size="icon" variant="ghost" title="Close Adjutant" aria-label="Close Adjutant" onClick={() => setOpen(false)}><X size={20} /></Button>
+          <Button size="icon" variant="ghost" title="Close Ask Adjutant" aria-label="Close Ask Adjutant" onClick={() => setOpen(false)}><X size={20} /></Button>
         </header>
         <Conversation className="adjutant-transcript">
           <ConversationContent className="gap-5">
-            {messages.length === 0 && <div className="adjutant-welcome"><img src={robot.url} alt="" /><h3>Hello, I’m Adjutant.</h3><p>What would you like to know?</p></div>}
+            {messages.length === 0 && <div className="adjutant-welcome"><img src={robot.url} alt="" /><h3>Hello, I’m Ask Adjutant.</h3><p>What would you like to know?</p></div>}
             {messages.map(message => <Message key={message.id} from={message.role}>
               <MessageContent>{message.parts.map((part, index) => part.type === "text" ? <MessageResponse key={index}>{part.text}</MessageResponse> : null)}</MessageContent>
               {message.role === "assistant" && !busy && <MessageActions><MessageAction tooltip="Copy answer" onClick={() => { void navigator.clipboard.writeText(message.parts.map(p => p.type === "text" ? p.text : "").join("")); }}><Copy size={14} /></MessageAction></MessageActions>}
             </Message>)}
-            {status === "submitted" && <Shimmer>Adjutant is thinking…</Shimmer>}
+            {status === "submitted" && <Shimmer>Ask Adjutant is thinking…</Shimmer>}
           </ConversationContent>
           <ConversationScrollButton />
         </Conversation>
