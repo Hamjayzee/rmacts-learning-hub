@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.student_sign_up": {
+      "event_schema_version": 1,
+      "description": "A student account was successfully created through the registration form.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  }
+}
