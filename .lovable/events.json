@@ -1,6 +1,32 @@
 {
   "schema_version": 1,
   "events": {
+    "project.onboarding_step_completed": {
+      "event_schema_version": 1,
+      "description": "A student successfully advanced past a completed onboarding profile step.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "step": {
+            "enum": [
+              "bio",
+              "personal",
+              "hobbies",
+              "passport"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "step"
+        ],
+        "type": "object"
+      }
+    },
     "project.student_sign_up": {
       "event_schema_version": 1,
       "description": "A student account was successfully created through the registration form.",
