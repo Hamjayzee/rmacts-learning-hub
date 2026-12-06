@@ -27,6 +27,19 @@
         "type": "object"
       }
     },
+    "project.passport_uploaded": {
+      "event_schema_version": 1,
+      "description": "A student's passport photograph was successfully uploaded during onboarding.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
     "project.student_sign_up": {
       "event_schema_version": 1,
       "description": "A student account was successfully created through the registration form.",
