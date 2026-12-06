@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import { supabase, signedUrl, type AppUser } from "./cloud";
 import logoUrl from "./assets/rmacts-logo.png.asset.json";
 
@@ -121,6 +121,8 @@ export default function StudentProfile({
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const onboardingComplete = useRef(false);
+  const dropoffTracked = useRef(false);
 
   async function loadProfile() {
     setLoading(true);
@@ -140,6 +142,19 @@ export default function StudentProfile({
   useEffect(() => {
     loadProfile();
   }, [user.uid]);
+
+  useEffect(() => {
+    if (embedded || loading || data.bioCompleted) return;
+    const handlePageHide = () => {
+      if (onboardingComplete.current || dropoffTracked.current) return;
+      const lastStep = BIO_STEPS[step]?.id;
+      if (!lastStep) return;
+      dropoffTracked.current = true;
+      window.__lovableEvents?.track?.("project.onboarding_dropped_off", { last_step: lastStep });
+    };
+    window.addEventListener("pagehide", handlePageHide);
+    return () => window.removeEventListener("pagehide", handlePageHide);
+  }, [data.bioCompleted, embedded, loading, step]);
 
   async function handlePhotoChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -164,6 +179,11 @@ export default function StudentProfile({
     if (err) {
       setMessage(err);
       return;
+    }
+    const completedStep = BIO_STEPS[step]?.id;
+    if (!completedStep) return;
+    if (!embedded) {
+      window.__lovableEvents?.track?.("project.onboarding_step_completed", { step: completedStep });
     }
     setMessage("");
     setStep(s => Math.min(s + 1, BIO_STEPS.length - 1));
@@ -199,6 +219,7 @@ export default function StudentProfile({
         const path = `${user.uid}/${Date.now()}.jpg`;
         const { error: upErr } = await supabase.storage.from("profile-photos").upload(path, compressed, { contentType: "image/jpeg" });
         if (upErr) throw upErr;
+        if (!embedded) window.__lovableEvents?.track?.("project.passport_uploaded");
         photoUrl = path;
       }
 
@@ -237,6 +258,10 @@ export default function StudentProfile({
       if (error) throw error;
 
       setData(profileData);
+      if (!embedded) {
+        window.__lovableEvents?.track?.("project.onboarding_step_completed", { step: "passport" });
+        onboardingComplete.current = true;
+      }
       setMessage("Profile saved successfully!");
       onSaveed();
     } catch (error) {

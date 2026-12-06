@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Keep the assistant labeled Ask Adjutant and add student onboarding analytics
+
 - [x] Add Course Materials access from the public menu and rename the assistant label to Ask Adjutant
 - [ ] Finish Adjutant with the robot image, streamed answers and an unsaved single chat
 - [ ] Verify public and signed-in assistant use, reset and mobile layout
