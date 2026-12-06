@@ -86,6 +86,7 @@ function SchoolApp({ onIdentity, onReady }: { onIdentity: (id: string | null) =>
           options: { emailRedirectTo: window.location.origin },
         });
         if (error) throw error;
+        window.__lovableEvents?.track?.("project.student_sign_up");
         if (!data.session) {
           setMessage("Account created! Check your email and click the confirmation link, then log in.");
           setMode("login");

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.onboarding_dropped_off": {
+      "event_schema_version": 1,
+      "description": "A student left the app while their profile onboarding was still incomplete.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "last_step": {
+            "enum": [
+              "bio",
+              "personal",
+              "hobbies",
+              "passport"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "last_step"
+        ],
+        "type": "object"
+      }
+    },
+    "project.onboarding_step_completed": {
+      "event_schema_version": 1,
+      "description": "A student successfully advanced past a completed onboarding profile step.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "step": {
+            "enum": [
+              "bio",
+              "personal",
+              "hobbies",
+              "passport"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "step"
+        ],
+        "type": "object"
+      }
+    },
+    "project.passport_uploaded": {
+      "event_schema_version": 1,
+      "description": "A student's passport photograph was successfully uploaded during onboarding.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    },
+    "project.student_sign_up": {
+      "event_schema_version": 1,
+      "description": "A student account was successfully created through the registration form.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  }
+}
